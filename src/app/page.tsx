@@ -1,5 +1,6 @@
-import Image from "next/image";
-import { ResponseBox } from "./components/ui/ResponseBox";
+import { ResponseBox } from "./components/display/ResponseBox";
+import { TextInput } from "./components/input/TextInput";
+
 export default function Home() {
   return (
     <main>

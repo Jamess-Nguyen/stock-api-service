@@ -1,5 +1,6 @@
 import { CONTENT_TYPES, HTTP } from "@/lib/https";
-import type { DateRange, StooqStock, ResponseData } from '@/app/features/stock/types';
+import type { DateRange, StooqStock, ResponseData } from '@/app/features/stock/stook.types';
+import { z } from "zod";
 
 function formatYYYYMMDD(date: Date): string {
   const year = date.getFullYear();
