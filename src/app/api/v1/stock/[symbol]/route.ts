@@ -1,4 +1,4 @@
-import { CONTENT_TYPES, HTTP } from "@/lib/https";
+import { HTTP } from "@/lib/https";
 import * as stooq from "@/app/features/stock/stook"
 
 export async function GET(request: Request){
