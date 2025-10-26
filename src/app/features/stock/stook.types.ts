@@ -1,4 +1,4 @@
-export type DateRange = { 
+export type DateRange = {
   startDate: string
   endDate: string 
 };

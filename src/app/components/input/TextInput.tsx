@@ -1,16 +1,17 @@
+"use client";
+
 import { useState } from "react";
 import { TextInputType } from "@/app/components/input/TextInput.types"
 
-export function TextInput({callback, buttonText}: TextInputType){
+export function TextInput({onSubmitAction, buttonText}: TextInputType){
   const [request, setRequest] = useState("");
 
   const getResponse = async () => { 
-    const reponsePayload = await callback(request); 
+    await onSubmitAction(request); 
   };
 
   const updateRequest = (e : React.ChangeEvent<HTMLInputElement>) => {
-    setRequest(e.currentTarget.textContent);
-    e.currentTarget.value = request;
+    setRequest(e.target.value);
   }
 
   return (
@@ -19,6 +20,7 @@ export function TextInput({callback, buttonText}: TextInputType){
         type="text"
         value={request}
         onChange={updateRequest}
+        placeholder="Input Text"
       />
       <button onClick={getResponse}>{buttonText}</button>
     </>

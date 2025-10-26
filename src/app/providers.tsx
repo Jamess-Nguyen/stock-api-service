@@ -1,8 +1,12 @@
 "use client";
-import { Provider } from "react-redux";
-import { store } from "./store/store";
 
-export default function Providers({ children }: { children: React.ReactNode }) {
-  const provider = <Provider store={store}>{children}</Provider>;
-  return provider;
+import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const [qc, setQc] = useState(() => {
+    return new QueryClient()
+  });
+
+  return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
 }

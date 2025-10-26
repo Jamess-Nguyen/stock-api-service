@@ -1,12 +1,9 @@
-import { ResponseBox } from "./components/display/ResponseBox";
-import { TextInput } from "./components/input/TextInput";
+import { Home443 } from "@/app/features/home443/home443";
 
-export default function Home() {
+export default function Page() {
   return (
-    <main>
-      <div className="w-1/2 mx-auto min-w-1/2">
-        <ResponseBox data="sup!" title="title"/>
-      </div>
+    <main className="w-1/2 mx-auto min-w-1/2">
+      <Home443 />
     </main>
   );
 }
