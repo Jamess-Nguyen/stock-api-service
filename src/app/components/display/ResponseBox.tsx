@@ -1,3 +1,5 @@
+"use client";
+
 type ResponseBoxProps = {
   data : string | object
   title: string
