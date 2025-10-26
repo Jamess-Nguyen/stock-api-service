@@ -1,10 +1,6 @@
 "use client";
 
-type ResponseBoxProps = {
-  data : string | object
-  title: string
-  maxHeight?: string
-}
+import { ResponseBoxProps } from "@/app/components/display/ResponseBox.types";
 
 export function ResponseBox({data, title, maxHeight = "50vh"}: ResponseBoxProps) {
   return (
