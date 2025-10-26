@@ -7,11 +7,11 @@ export function TextInput({onSubmitAction, buttonText}: TextInputType){
   const [request, setRequest] = useState("");
 
   const getResponse = async () => { 
-    const reponsePayload = await onSubmitAction(request); 
+    await onSubmitAction(request); 
   };
 
   const updateRequest = (e : React.ChangeEvent<HTMLInputElement>) => {
-    setRequest(e.currentTarget.textContent);
+    setRequest(e.target.value);
   }
 
   return (
@@ -20,6 +20,7 @@ export function TextInput({onSubmitAction, buttonText}: TextInputType){
         type="text"
         value={request}
         onChange={updateRequest}
+        placeholder="Input Text"
       />
       <button onClick={getResponse}>{buttonText}</button>
     </>
