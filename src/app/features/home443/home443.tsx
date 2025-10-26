@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ResponseBox } from "@/app/components/display/ResponseBox";
 import { TextInput } from "@/app/components/input/TextInput";
+import { CONTENT_TYPES } from "@/lib/https";
 
 const KEY = (txt: string) => ["stook", txt] as const;
 
@@ -12,12 +13,9 @@ async function getStook(symbol: string){
     cache: "no-store"
   }
   const requestResponse = await fetch(`http://localhost:3000/api/v1/stock/${symbol}`, requestInit);
-  const textValue = await requestResponse.text();
-  // const jsonValue = await requestResponse.json();
-  // if (textValue === "No data") {
-  //   return textValue;
-  // }
-  return textValue;
+  const ct = (requestResponse.headers.get('content-type') ?? '').split(';', 1)[0];
+  const requestValue = ct == CONTENT_TYPES.JSON ?  await requestResponse.json() : await requestResponse.text();
+  return requestValue;
 }
 
 export function Home443() {
